@@ -3,32 +3,38 @@
 class GolinksServer < Formula
   desc "Self-hosted golinks redirect server with web dashboard"
   homepage "https://github.com/billcobbler/golinks"
-  version "0.0.4"
+  version "0.0.5"
 
   on_macos do
     on_arm do
-      url "https://github.com/billcobbler/golinks/releases/download/v0.0.4/golinks-server-darwin-arm64.tar.gz"
-      sha256 "92be6158b240540f0f76499df074887b5be6790171c18850d47283bb9c57fb9e"
+      url "https://github.com/billcobbler/golinks/releases/download/v0.0.5/golinks-server-darwin-arm64.tar.gz"
+      sha256 "3805ddbfbc43b767c2258320eb3b1115d659d5341b94a2dfb4ae79d8c42ccd4b"
     end
     on_intel do
-      url "https://github.com/billcobbler/golinks/releases/download/v0.0.4/golinks-server-darwin-amd64.tar.gz"
-      sha256 "a10997d182ceb9105f3b89610cc6a7260c66546c60906738cc4e2795b63fad81"
+      url "https://github.com/billcobbler/golinks/releases/download/v0.0.5/golinks-server-darwin-amd64.tar.gz"
+      sha256 "13afa45ed8ec8a1611395397b36f5be1ef68823aa26538d3e5c6d33dbb363f05"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/billcobbler/golinks/releases/download/v0.0.4/golinks-server-linux-arm64.tar.gz"
-      sha256 "adf09a94646e807fcd862f63d6155b39febbe810365ac0b5848dce7bc8ad7281"
+      url "https://github.com/billcobbler/golinks/releases/download/v0.0.5/golinks-server-linux-arm64.tar.gz"
+      sha256 "69052308091003da1a6e1dc794a8c4cb25bba97615bb9468b023602565d9548e"
     end
     on_intel do
-      url "https://github.com/billcobbler/golinks/releases/download/v0.0.4/golinks-server-linux-amd64.tar.gz"
-      sha256 "7a6a9d41552a87203d6cc902375cc2a0caf8de4acee0c10fe56995c8d275002a"
+      url "https://github.com/billcobbler/golinks/releases/download/v0.0.5/golinks-server-linux-amd64.tar.gz"
+      sha256 "c67b0ff17de347c799e01fd2c6e5941b618b43eeff412e1bee23cccbccd136fd"
     end
   end
 
   def install
-    bin.install "golinks-server"
+    # The binary in the archive has OS/arch suffix, rename it when installing
+    binary_name = if OS.mac?
+                    Hardware::CPU.arm? ? "golinks-server-darwin-arm64" : "golinks-server-darwin-amd64"
+                  else
+                    Hardware::CPU.arm? ? "golinks-server-linux-arm64" : "golinks-server-linux-amd64"
+                  end
+    bin.install binary_name => "golinks-server"
     (var/"golinks").mkpath
   end
 
